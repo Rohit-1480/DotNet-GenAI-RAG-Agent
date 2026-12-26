@@ -10,7 +10,9 @@ using GenAI.Infrastructure.Documents;
 using GenAI.Infrastructure.Search;
 using Microsoft.EntityFrameworkCore;
 using GenAI.Infrastructure.Persistence;
-
+using GenAI.Infrastructure.Services;
+//using GenAI.Application.Interfaces;
+//using GenAI.Infrastructure.Documents;
 var builder = WebApplication.CreateBuilder(args);
 //builder.Services.AddScoped<IChatService, MockChatService>();
 builder.Services.AddScoped<IChatService>(sp =>
@@ -52,8 +54,22 @@ builder.Services.AddScoped<IPromptBuilder>(sp =>
 
     return new PromptBuilder(promptOptions);
 });
+builder.Services.AddScoped<IForexPromptBuilder, ForexPromptBuilder>();
+builder.Services.AddScoped<IForexChatService>(sp =>
+{
+    var configuration = sp.GetRequiredService<IConfiguration>();
+
+    var apiKey = configuration["OpenAI:ApiKey"];
+
+    if (string.IsNullOrWhiteSpace(apiKey))
+        throw new InvalidOperationException(
+            "OpenAI API key is not configured.");
+
+    return new OpenAIForexChatService(apiKey);
+});
 
 builder.Services.AddScoped<IContextProvider, SimpleContextProvider>();
+builder.Services.AddScoped<ICustomerSupportService, CustomerSupportService>();
 builder.Services.AddScoped<ITextChunker, SimpleTextChunker>();
 builder.Services.AddScoped<IEmbeddingService>(sp =>
 {
@@ -63,6 +79,7 @@ builder.Services.AddScoped<IEmbeddingService>(sp =>
     return new OpenAIEmbeddingService(apiKey);
 });
 builder.Services.AddScoped<ISimilarityService, CosineSimilarityService>();
+builder.Services.AddScoped<ITransactionStatusService,TransactionStatusService>();
 //builder.Services.AddSingleton<IDocumentChunkStore, InMemoryDocumentChunkStore>();
 
 var dbPath = Path.Combine(
@@ -81,6 +98,10 @@ builder.Services.AddDbContext<GenAIDbContext>(options =>
 
 builder.Services.AddScoped<IDocumentChunkStore, SqliteDocumentChunkStore>();
 builder.Services.AddScoped<IDocumentIngestionService, DocumentIngestionService>();
+builder.Services.AddScoped<PdfTextExtractor>();
+builder.Services.AddScoped<IPdfDocumentIngestionService,PdfDocumentIngestionService>();
+builder.Services.AddScoped<DocxTextExtractor>();
+builder.Services.AddScoped<IDocxDocumentIngestionService,DocxDocumentIngestionService>();
 builder.Services.AddScoped<IDocumentManagementService, DocumentManagementService>();
 builder.Services.AddScoped<ISemanticSearchService, SemanticSearchService>();
 builder.Services.AddControllers();

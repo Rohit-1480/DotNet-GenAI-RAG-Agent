@@ -76,6 +76,88 @@ namespace GenAI.Infrastructure.Persistence.Migrations
                     b.ToTable("DocumentChunks");
                 });
 
+            modelBuilder.Entity("GenAI.Domain.Entities.MockTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CurrencyCode")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DestinationCountry")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TransactionReference")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MockTransactions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 500m,
+                            CreatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyCode = "USD",
+                            DestinationCountry = "USA",
+                            Status = "Processing",
+                            TransactionReference = "TXN1001",
+                            UpdatedAt = new DateTime(2026, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 750m,
+                            CreatedAt = new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyCode = "GBP",
+                            DestinationCountry = "UK",
+                            Status = "Completed",
+                            TransactionReference = "TXN1002",
+                            UpdatedAt = new DateTime(2026, 12, 24, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Amount = 1200m,
+                            CreatedAt = new DateTime(2026, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyCode = "CAD",
+                            DestinationCountry = "Canada",
+                            Status = "Pending",
+                            TransactionReference = "TXN1003",
+                            UpdatedAt = new DateTime(2026, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Amount = 900m,
+                            CreatedAt = new DateTime(2026, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyCode = "AUD",
+                            DestinationCountry = "Australia",
+                            Status = "Failed",
+                            TransactionReference = "TXN1004",
+                            UpdatedAt = new DateTime(2026, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
+
             modelBuilder.Entity("GenAI.Domain.Entities.DocumentChunk", b =>
                 {
                     b.HasOne("GenAI.Domain.Entities.Document", "Document")

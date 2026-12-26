@@ -61,8 +61,56 @@ namespace GenAI.Infrastructure.Persistence
                     (a, b) => a != null && b != null && a.SequenceEqual(b),
                     v => v.Aggregate(0, (hash, item) => HashCode.Combine(hash, item.GetHashCode())),
                     v => v.ToArray()));
+
+            modelBuilder.Entity<MockTransaction>().HasData(
+    new MockTransaction
+    {
+        Id = 1,
+        TransactionReference = "TXN1001",
+        DestinationCountry = "USA",
+        CurrencyCode = "USD",
+        Amount = 500,
+        Status = "Processing",
+        CreatedAt = new DateTime(2026, 12, 20),
+        UpdatedAt = new DateTime(2026, 12, 26)
+    },
+    new MockTransaction
+    {
+        Id = 2,
+        TransactionReference = "TXN1002",
+        DestinationCountry = "UK",
+        CurrencyCode = "GBP",
+        Amount = 750,
+        Status = "Completed",
+        CreatedAt = new DateTime(2026, 12, 18),
+        UpdatedAt = new DateTime(2026, 12, 24)
+    },
+    new MockTransaction
+    {
+        Id = 3,
+        TransactionReference = "TXN1003",
+        DestinationCountry = "Canada",
+        CurrencyCode = "CAD",
+        Amount = 1200,
+        Status = "Pending",
+        CreatedAt = new DateTime(2026, 12, 22),
+        UpdatedAt = new DateTime(2026, 12, 26)
+    },
+    new MockTransaction
+    {
+        Id = 4,
+        TransactionReference = "TXN1004",
+        DestinationCountry = "Australia",
+        CurrencyCode = "AUD",
+        Amount = 900,
+        Status = "Failed",
+        CreatedAt = new DateTime(2026, 12, 21),
+        UpdatedAt = new DateTime(2026, 12, 26)
+    }
+);
         }
         public DbSet<Document> Documents => Set<Document>();
         public DbSet<DocumentChunk> DocumentChunks => Set<DocumentChunk>();
+        public DbSet<MockTransaction> MockTransactions => Set<MockTransaction>();
     }
 }
