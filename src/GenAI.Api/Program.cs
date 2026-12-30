@@ -54,6 +54,29 @@ builder.Services.AddScoped<IPromptBuilder>(sp =>
 
     return new PromptBuilder(promptOptions);
 });
+builder.Services.AddScoped<IAzureOpenAIChatService>(sp =>
+{
+    var configuration = sp.GetRequiredService<IConfiguration>();
+
+    var endpoint = configuration["AzureOpenAI:Endpoint"]
+        ?? throw new InvalidOperationException(
+            "Azure OpenAI endpoint is not configured.");
+
+    var deploymentName = configuration["AzureOpenAI:DeploymentName"]
+        ?? throw new InvalidOperationException(
+            "Azure OpenAI deployment name is not configured.");
+
+    var promptBuilder = sp.GetRequiredService<IPromptBuilder>();
+
+    return new AzureOpenAIChatService(
+        endpoint,
+        deploymentName,
+        promptBuilder);
+});
+
+
+
+
 builder.Services.AddScoped<IForexPromptBuilder, ForexPromptBuilder>();
 builder.Services.AddScoped<IForexChatService>(sp =>
 {
